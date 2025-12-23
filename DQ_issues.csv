@@ -1,0 +1,11 @@
+rule,column,issue_count,action
+"ID type : Unique,Integer",ID,0,Coerced to int64
+Missing phone numbers,PhoneNumber,200,invalids -> Unknown
+Missing email addresses,Email,200,invalids -> Unknown
+Gender standardization,Gender,200,Mapped to Male/Female/Other/Unknown
+MaritalStatus standardization,MaritalStatus,200,Mapped to Single/Married/Divorced/Unknown
+Missing City data,City,200,invalids -> Unknown
+Invalid placeholder replacement,PostalCode,200,"Replaced 'XXXXX' using City–State map, fallback 'Unknown'"
+Invalid Negative Values,Price,100,Replaced with NULL
+Invalid Negative Values,TransactionAmount,51,Replaced with NULL
+Invalid Date Format,TransactionDate,0,Converted with to_datetime (errors='coerce')
